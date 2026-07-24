@@ -1,15 +1,14 @@
 package com.example.artgallery
 
-import android.annotation.SuppressLint
 import android.os.Bundle
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.Image
+import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.Arrangement
-import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
@@ -23,7 +22,6 @@ import androidx.compose.foundation.layout.statusBarsPadding
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.layout.wrapContentWidth
 import androidx.compose.material3.Button
-import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -42,7 +40,7 @@ class MainActivity : ComponentActivity() {
         setContent {
             ArtGalleryTheme {
                 Surface(
-                    modifier = Modifier.fillMaxSize(),
+                    modifier = Modifier.fillMaxSize()
                 ) {
                     ArtGalleryLayout()
                 }
@@ -56,7 +54,6 @@ fun ArtGalleryLayout(modifier: Modifier = Modifier) {
     Column(
         modifier = modifier
             .statusBarsPadding()
-            .padding(vertical = 40.dp)
             .safeDrawingPadding(),
         horizontalAlignment = Alignment.CenterHorizontally,
         verticalArrangement = Arrangement.Center
@@ -67,7 +64,10 @@ fun ArtGalleryLayout(modifier: Modifier = Modifier) {
         Spacer(
             Modifier.height(20.dp)
         )
-        ShowDescription(modifier = Modifier, title = "View of the Leander Tower in Constantinople", year = "1848")
+        ShowDescription(
+            title = "View of the Leander Tower in Constantinople",
+            year = "1848"
+        )
         Spacer(
             Modifier.height(20.dp)
         )
@@ -79,13 +79,13 @@ fun ArtGalleryLayout(modifier: Modifier = Modifier) {
 @Composable
 fun ShowImage(modifier: Modifier = Modifier, image: Int) {
     Surface(
+        color = Color.DarkGray,
         modifier = modifier
-            .border(border = BorderStroke(width = 2.dp, color = Color.LightGray ))
-            .fillMaxWidth(0.8f)
-            .fillMaxHeight(0.6f)
+            .background(Color.DarkGray)
+            .fillMaxWidth(0.85f)
+            .fillMaxHeight(0.55f)
+            .border(border = BorderStroke(width = 2.dp, color = Color.Black ))
             .padding(20.dp)
-        ,
-        color = Color.White
 
     ) {
         Image(painter = painterResource(image), "")
@@ -94,7 +94,12 @@ fun ShowImage(modifier: Modifier = Modifier, image: Int) {
 
 @Composable
 fun ShowDescription(modifier: Modifier = Modifier, title: String, year: String) {
-    Column(modifier = modifier) {
+    Column(
+        modifier = modifier
+        .fillMaxWidth(0.8f),
+        horizontalAlignment = Alignment.CenterHorizontally,
+        verticalArrangement = Arrangement.Center
+    ) {
         Text(title)
         Spacer(Modifier.height(20.dp))
         Text(year)
