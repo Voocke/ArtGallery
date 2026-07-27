@@ -152,7 +152,7 @@ fun ShowImage(modifier: Modifier = Modifier, image: Int) {
             .padding(20.dp)
 
     ) {
-        Image(painter = painterResource(image), "")
+        Image(painter = painterResource(image), null)
     }
 }
 
@@ -189,7 +189,7 @@ fun ButtonsNavigation(modifier: Modifier = Modifier, onPrevious: () -> Unit, onN
 
 @Preview(showBackground = true)
 @Composable
-fun GreetingPreview() {
+fun ArtGalleryLayoutPreview() {
     ArtGalleryTheme {
         ArtGalleryLayout()
     }
