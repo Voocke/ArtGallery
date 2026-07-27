@@ -17,10 +17,6 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.layout.safeDrawingPadding
-import androidx.compose.foundation.layout.statusBarsPadding
-import androidx.compose.foundation.layout.width
-import androidx.compose.foundation.layout.wrapContentWidth
 import androidx.compose.material3.Button
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.SnackbarHost
@@ -75,8 +71,9 @@ fun ArtGalleryLayout(modifier: Modifier = Modifier) {
         Column(
             modifier = modifier
                 .padding(innerPadding)
-                .statusBarsPadding()
-                .safeDrawingPadding(),
+                //.statusBarsPadding()
+                //.safeDrawingPadding()
+                .fillMaxSize(),
             horizontalAlignment = Alignment.CenterHorizontally,
             verticalArrangement = Arrangement.Center
         ) {
@@ -84,7 +81,7 @@ fun ArtGalleryLayout(modifier: Modifier = Modifier) {
                 image = image
             )
             Spacer(
-                Modifier.height(20.dp)
+                Modifier.height(40.dp)
             )
             ShowDescription(
                 title = stringResource(title),
@@ -174,13 +171,13 @@ fun ShowDescription(modifier: Modifier = Modifier, title: String, year: String) 
 fun ButtonsNavigation(modifier: Modifier = Modifier, onPrevious: () -> Unit, onNext: () -> Unit) {
     Row(
         modifier = modifier
-            .fillMaxWidth()
-            .wrapContentWidth(Alignment.CenterHorizontally)
+            .fillMaxWidth(),
+        horizontalArrangement = Arrangement.SpaceAround,
+
     ) {
         Button(onClick = onPrevious) {
             Text("Previous")
         }
-        Spacer(Modifier.width(60.dp))
         Button(onClick = onNext) {
             Text("Next")
         }
