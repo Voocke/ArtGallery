@@ -1,3 +1,11 @@
 <resources>
     <string name="app_name">ArtGallery</string>
+    <string name="feodosia_title">Old Theodosius</string>
+    <string name="feodosia_year">1839</string>
+    <string name="naples_title">The insidious grotto. Naples</string>
+    <string name="naples_year">1841</string>
+    <string name="sea_coast_title">View of the seam in the vicinity of St. Petersburg</string>
+    <string name="sea_coast_year">1835</string>
+    <string name="tower_title">View of the Leand Tower in Constantinople</string>
+    <string name="tower_year">1848</string>
 </resources>
